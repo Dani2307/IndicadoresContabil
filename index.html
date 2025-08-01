@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise Cronograma Contábil - CONTABITEC</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --verde-agua: rgb(118,171,147);
+            --azul-marinho: rgb(24,43,74);
+            --vermelho-critico: rgb(239,68,68);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        
+        .gradient-header {
+            background: linear-gradient(135deg, var(--azul-marinho) 0%, var(--verde-agua) 100%);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .pulse-critical {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .number-giant {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+        
+        .alert-critical {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-left: 8px solid var(--vermelho-critico);
+        }
+        
+        .progress-bar {
+            transition: all 0.8s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-header text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <img src="https://page.gensparksite.com/v1/base64_upload/5c92beb3086f467aae41fb881845b8b8" alt="CONTABITEC Logo" class="h-16">
+                <div>
+                    <h1 class="text-3xl font-bold">ANÁLISE CRÍTICA - SETOR CONTÁBIL</h1>
+                    <p class="text-xl opacity-90">Período: 15/07 a 31/07/2025</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <div class="bg-red-600 text-white px-4 py-2 rounded-lg pulse-critical">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>
+                    <span class="font-bold">SITUAÇÃO CRÍTICA</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Alert Banner -->
+    <div class="bg-red-600 text-white py-4">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <i class="fas fa-warning mr-2"></i>
+            <strong>ATENÇÃO: Taxa de conclusão alarmante de 10.3% detectada - Ação imediata necessária</strong>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Números Críticos -->
+        <section class="mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white rounded-lg p-6 card-shadow text-center border-l-4 border-red-500">
+                    <div class="number-giant text-red-600">10.3%</div>
+                    <p class="text-gray-600 font-semibold">Taxa de Conclusão</p>
+                    <p class="text-sm text-red-500">ALARMANTE</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 card-shadow text-center border-l-4 border-orange-500">
+                    <div class="number-giant text-orange-600">88.8%</div>
+                    <p class="text-gray-600 font-semibold">Tarefas Sem Status</p>
+                    <p class="text-sm text-orange-500">CONTROLE INADEQUADO</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 card-shadow text-center border-l-4" style="border-color: var(--azul-marinho);">
+                    <div class="number-giant" style="color: var(--azul-marinho);">116</div>
+                    <p class="text-gray-600 font-semibold">Tarefas Analisadas</p>
+                    <p class="text-sm text-gray-500">Total do Período</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 card-shadow text-center border-l-4" style="border-color: var(--verde-agua);">
+                    <div class="number-giant" style="color: var(--verde-agua);">2.4h</div>
+                    <p class="text-gray-600 font-semibold">Tempo Médio/Tarefa</p>
+                    <p class="text-sm text-gray-500">145.4 minutos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance Individual -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold mb-6" style="color: var(--azul-marinho);">
+                <i class="fas fa-users mr-3"></i>Performance Individual - CRÍTICA
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Janaine -->
+                <div class="bg-white rounded-lg p-6 card-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Janaine</h3>
+                        <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">SOBRECARGA</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Tarefas Atribuídas</span>
+                                <span class="font-bold text-orange-600">53 (45.7%)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-orange-500 h-3 rounded-full progress-bar" style="width: 45.7%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Taxa de Conclusão</span>
+                                <span class="font-bold text-yellow-600">15.1%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-yellow-500 h-3 rounded-full progress-bar" style="width: 15.1%"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600">Tempo Médio: 103.3 min/tarefa</p>
+                    </div>
+                </div>
+
+                <!-- Taina -->
+                <div class="bg-white rounded-lg p-6 card-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Taina</h3>
+                        <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">BAIXA PERFORMANCE</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Tarefas Atribuídas</span>
+                                <span class="font-bold" style="color: var(--verde-agua);">43 (37.1%)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="h-3 rounded-full progress-bar" style="background-color: var(--verde-agua); width: 37.1%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Taxa de Conclusão</span>
+                                <span class="font-bold text-red-600">9.3%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-red-500 h-3 rounded-full progress-bar" style="width: 9.3%"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600">Tempo Médio: 204.8 min/tarefa</p>
+                    </div>
+                </div>
+
+                <!-- Dienifer -->
+                <div class="bg-white rounded-lg p-6 card-shadow border-2 border-red-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Dienifer</h3>
+                        <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm pulse-critical">CRÍTICO</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Tarefas Atribuídas</span>
+                                <span class="font-bold" style="color: var(--azul-marinho);">20 (17.2%)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="h-3 rounded-full progress-bar" style="background-color: var(--azul-marinho); width: 17.2%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Taxa de Conclusão</span>
+                                <span class="font-bold text-red-600 text-2xl">0.0%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-red-600 h-3 rounded-full progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-red-600 font-bold">⚠️ ZERO TAREFAS CONCLUÍDAS</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alertas Críticos -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold mb-6 text-red-600">
+                <i class="fas fa-exclamation-triangle mr-3"></i>Alertas Críticos
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="alert-critical p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-red-800 mb-3">
+                        <i class="fas fa-user-times mr-2"></i>Bloqueio Completo - Dienifer
+                    </h3>
+                    <p class="text-red-700">20 tarefas atribuídas com 0% de conclusão. Investigação urgente necessária para identificar bloqueios operacionais.</p>
+                </div>
+                
+                <div class="alert-critical p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-red-800 mb-3">
+                        <i class="fas fa-chart-line mr-2"></i>Colapso do Controle
+                    </h3>
+                    <p class="text-red-700">103 tarefas sem status definido (88.8%). Sistema de acompanhamento completamente comprometido.</p>
+                </div>
+                
+                <div class="alert-critical p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-red-800 mb-3">
+                        <i class="fas fa-clock mr-2"></i>Tempo Excessivo
+                    </h3>
+                    <p class="text-red-700">Tarefas de encerramento chegando a 15.3 horas. Possível indicação de processos ineficientes ou bloqueios técnicos.</p>
+                </div>
+                
+                <div class="alert-critical p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-red-800 mb-3">
+                        <i class="fas fa-balance-scale mr-2"></i>Distribuição Crítica
+                    </h3>
+                    <p class="text-red-700">Janaine com sobrecarga de 45.7% das tarefas enquanto outros recursos estão subutilizados.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gráfico Visual -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg p-6 card-shadow">
+                <h2 class="text-2xl font-bold mb-6" style="color: var(--azul-marinho);">
+                    <i class="fas fa-chart-bar mr-3"></i>Distribuição de Tarefas vs Performance
+                </h2>
+                <div style="height: 400px;">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plano de Recuperação -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold mb-6" style="color: var(--azul-marinho);">
+                <i class="fas fa-road mr-3"></i>Plano de Recuperação Urgente
+            </h2>
+            
+            <div class="space-y-6">
+                <!-- Fase 1 -->
+                <div class="bg-white rounded-lg p-6 card-shadow border-l-4 border-red-500">
+                    <h3 class="text-2xl font-bold text-red-600 mb-4">
+                        <i class="fas fa-fire mr-2"></i>AÇÕES IMEDIATAS (7 dias)
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-users text-red-600"></i>
+                                </div>
+                                <p>Reunião de emergência com toda equipe</p>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-search text-red-600"></i>
+                                </div>
+                                <p>Investigação urgente dos bloqueios de Dienifer</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-tasks text-red-600"></i>
+                                </div>
+                                <p>Status obrigatório para todas as tarefas</p>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-balance-scale text-red-600"></i>
+                                </div>
+                                <p>Redistribuição emergencial de carga</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 2 -->
+                <div class="bg-white rounded-lg p-6 card-shadow border-l-4 border-orange-500">
+                    <h3 class="text-2xl font-bold text-orange-600 mb-4">
+                        <i class="fas fa-cogs mr-2"></i>MELHORIAS CURTO PRAZO (30 dias)
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-calendar-check text-orange-600"></i>
+                                </div>
+                                <p>Sistema de controle diário obrigatório</p>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user-graduate text-orange-600"></i>
+                                </div>
+                                <p>Mentoria intensiva para Dienifer</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-clipboard-list text-orange-600"></i>
+                                </div>
+                                <p>Padronização de processos críticos</p>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-target text-orange-600"></i>
+                                </div>
+                                <p>Implementação de metas diárias</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 3 -->
+                <div class="bg-white rounded-lg p-6 card-shadow border-l-4" style="border-color: var(--verde-agua);">
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--verde-agua);">
+                        <i class="fas fa-building mr-2"></i>MUDANÇAS ESTRUTURAIS (60-90 dias)
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: rgba(118,171,147,0.1);">
+                                    <i class="fas fa-tachometer-alt" style="color: var(--verde-agua);"></i>
+                                </div>
+                                <p>Dashboard em tempo real</p>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: rgba(118,171,147,0.1);">
+                                    <i class="fas fa-robot" style="color: var(--verde-agua);"></i>
+                                </div>
+                                <p>Automação de processos repetitivos</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: rgba(118,171,147,0.1);">
+                                    <i class="fas fa-file-alt" style="color: var(--verde-agua);"></i>
+                                </div>
+                                <p>Revisão completa de procedimentos</p>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: rgba(118,171,147,0.1);">
+                                    <i class="fas fa-bell" style="color: var(--verde-agua);"></i>
+                                </div>
+                                <p>Sistema de alertas automáticos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metas de Recuperação -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold mb-6" style="color: var(--azul-marinho);">
+                <i class="fas fa-bullseye mr-3"></i>Metas de Recuperação
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-lg p-6 card-shadow">
+                    <h3 class="text-xl font-bold mb-4">Taxa de Conclusão</h3>
+                    <div class="flex items-center justify-between mb-2">
+                        <span>Atual: 10.3%</span>
+                        <span class="font-bold" style="color: var(--verde-agua);">Meta: 75%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-4">
+                        <div class="h-4 rounded-full progress-bar" style="background-color: var(--verde-agua); width: 75%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2">Prazo: 60 dias</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 card-shadow">
+                    <h3 class="text-xl font-bold mb-4">Controle de Status</h3>
+                    <div class="flex items-center justify-between mb-2">
+                        <span>Atual: 11.2%</span>
+                        <span class="font-bold" style="color: var(--verde-agua);">Meta: 100%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-4">
+                        <div class="h-4 rounded-full progress-bar" style="background-color: var(--verde-agua); width: 100%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2">Prazo: 30 dias</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 card-shadow">
+                    <h3 class="text-xl font-bold mb-4">Performance Dienifer</h3>
+                    <div class="flex items-center justify-between mb-2">
+                        <span>Atual: 0.0%</span>
+                        <span class="font-bold" style="color: var(--verde-agua);">Meta: 60%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-4">
+                        <div class="h-4 rounded-full progress-bar" style="background-color: var(--verde-agua); width: 60%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2">Prazo: 45 dias</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 card-shadow">
+                    <h3 class="text-xl font-bold mb-4">Balanceamento de Carga</h3>
+                    <div class="flex items-center justify-between mb-2">
+                        <span>Atual: 45.7% (Janaine)</span>
+                        <span class="font-bold" style="color: var(--verde-agua);">Meta: 40% máx</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-4">
+                        <div class="h-4 rounded-full progress-bar" style="background-color: var(--verde-agua); width: 40%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2">Prazo: 30 dias</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="text-center">
+            <div class="bg-gradient-to-r from-red-600 to-red-700 text-white p-8 rounded-lg card-shadow">
+                <h2 class="text-3xl font-bold mb-4">
+                    <i class="fas fa-exclamation-triangle mr-3"></i>AÇÃO IMEDIATA NECESSÁRIA
+                </h2>
+                <p class="text-xl mb-6">A situação do setor contábil requer intervenção urgente. O colapso do sistema de controle e a performance crítica de alguns colaboradores representam risco operacional significativo.</p>
+                <div class="space-y-2">
+                    <p class="text-lg font-bold">Próximas 24 horas:</p>
+                    <p>✓ Reunião de emergência com toda equipe</p>
+                    <p>✓ Investigação dos bloqueios de Dienifer</p>
+                    <p>✓ Implementação de controle de status obrigatório</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="gradient-header text-white py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>&copy; 2025 CONTABITEC by Mallmann. Relatório gerado automaticamente - Análise Cronograma Contábil</p>
+            <p class="text-sm opacity-75 mt-2">Período analisado: 15/07/2025 a 31/07/2025 | 116 tarefas | Status: CRÍTICO</p>
+        </div>
+    </footer>
+
+    <script>
+        // Gráfico de Performance
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Janaine', 'Taina', 'Dienifer'],
+                datasets: [{
+                    label: 'Tarefas Atribuídas',
+                    data: [53, 43, 20],
+                    backgroundColor: 'rgba(24,43,74,0.7)',
+                    borderColor: 'rgb(24,43,74)',
+                    borderWidth: 2
+                }, {
+                    label: 'Tarefas Concluídas',
+                    data: [8, 4, 0],
+                    backgroundColor: 'rgba(118,171,147,0.7)',
+                    borderColor: 'rgb(118,171,147)',
+                    borderWidth: 2
+                }, {
+                    label: 'Taxa de Conclusão (%)',
+                    data: [15.1, 9.3, 0],
+                    type: 'line',
+                    backgroundColor: 'rgba(239,68,68,0.1)',
+                    borderColor: 'rgb(239,68,68)',
+                    borderWidth: 3,
+                    fill: false,
+                    yAxisID: 'y1'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Distribuição vs Performance Individual',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Número de Tarefas'
+                        }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: {
+                            display: true,
+                            text: 'Taxa de Conclusão (%)'
+                        },
+                        grid: {
+                            drawOnChartArea: false,
+                        },
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
